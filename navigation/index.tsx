@@ -1,31 +1,22 @@
-import { createStaticNavigation, StaticParamList } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import Overview from '../screens/overview';
-import Details from '../screens/details';
-import { BackButton } from '../components/BackButton';
+import * as React from 'react'
+import { NavigationContainer } from '@react-navigation/native'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import HomeScreen from 'screens/homeScreen'
+import WelcomeScreen from 'screens/welcomeScreen'
+import DetailScreen from 'screens/detailScreen'
 
-const Stack = createStackNavigator({
-  screens: {
-    Overview: {
-      screen: Overview,
-    },
-    Details: {
-      screen: Details,
-      options: ({ navigation }) => ({
-        headerLeft: () => <BackButton onPress={navigation.goBack} />,
-      }),
-    },
-  },
-});
+const Stack = createNativeStackNavigator()
+export default function index(theme:any) {
+  return (
+        <NavigationContainer>
+          {/* Stack Navigator */}
+          <Stack.Navigator initialRouteName='Welcome' screenOptions={{headerShown: false}}>
+                {/* Screens */}
+              <Stack.Screen name='Welcome' component={WelcomeScreen}/>
+              <Stack.Screen name='Home' component={HomeScreen}/>
+               <Stack.Screen name='RecipeDetail' component={DetailScreen}/>
 
-type RootNavigatorParamList = StaticParamList<typeof Stack>;
-
-declare global {
-  namespace ReactNavigation {
-    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-    interface RootParamList extends RootNavigatorParamList {}
-  }
+          </Stack.Navigator>
+        </NavigationContainer>
+  )
 }
-
-const Navigation = createStaticNavigation(Stack);
-export default Navigation;
